@@ -12,21 +12,17 @@
     <script src="./script.js"></script>
     <link rel="stylesheet" href="./style.css">
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div class="site-layout">
       <aside class="profile-sidebar" aria-label="Profile and navigation">
         <div class="profile-details">
-          <!-- 替换头像：把下面的 div 换成：
-          <img class="profile-avatar" src="./assets/avatar.jpg" alt="Chang">
-          然后在 assets 文件夹中放入 avatar.jpg。默认留空，不加载图片。
-          -->
-          <!-- <div class="profile-avatar" aria-hidden="true"></div> -->
+          <!-- 替换头像时，用新图片覆盖 assets/avatar.jpg 即可。 -->
           <img class="profile-avatar" src="./assets/avatar.jpg" alt="Chang">
           <h1 class="profile-name">Chang<span aria-hidden="true">.</span></h1>
           <p class="profile-role">Artificial Intelligence<br>Undergraduate</p>
-          <p class="profile-school">Xi’an Jiaotong-Liverpool<br>University</p>
+          <p class="profile-school">Xi’an Jiaotong-Liverpool University</p>
           <p class="profile-year">Class of 2028</p>
 
           <div class="profile-links" aria-label="Profile links">
@@ -64,7 +60,7 @@
         <!-- 修改个人简介和兴趣关键词的位置。 -->
         <section class="content-section" id="about" aria-labelledby="about-heading">
           <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><h2 id="about-heading">About</h2></div>
-          <p class="intro-copy">Hi, I’m Chang, an Artificial Intelligence undergraduate at Xi’an Jiaotong-Liverpool University, graduating in 2028. My interests lie in Back-End Development, LLM-based agents. As an undergraduate research assistant, I work on Text-to-SQL and Data Agents. Alongside research, I’m learning to build backend systems and AI applications.</p>
+          <p class="intro-copy">Hi, I’m Chang, an Artificial Intelligence undergraduate at Xi’an Jiaotong-Liverpool University, graduating in 2028. My interests lie in Back-End Development and LLM-based Agents. As an undergraduate research assistant, I work on Text-to-SQL and Data Agents. Alongside research, I’m learning to build backend systems and AI applications.</p>
           <ul class="interest-list" aria-label="Interests">
             <li class="interest-tag">Back-End Development</li>
             <li class="interest-tag">LLM-based Agents</li>
@@ -82,7 +78,7 @@
               <p class="experience-supervisor">Supervisor: Dr. Bin Chen</p>
               <p class="experience-intro">Conducting ongoing research on LLM-based Text-to-SQL and Data Agents, focusing on schema linking, agentic reasoning, and self-reflective SQL generation. As part of this research, I participated in XJTLU's three-month Summer Undergraduate Research Fellowship (SURF) in Summer 2026.</p>
               <ul class="experience-bullets">
-                <li><strong>Benchmarking &amp; Evaluation:</strong> Established baseline results and reproduced representative Text-to-SQL methods, including DIN-SQL, DFIN-SQL, SQL-of-Thought, and AutoLink. Conducted experiments on the Spider and BIRD benchmarks to evaluate their performance.</li>
+                <li><strong>Benchmarking &amp; Evaluation:</strong> Established Text-to-SQL baselines and ran evaluations on Spider and BIRD. Reproduced DIN-SQL, DFIN-SQL, SQL-of-Thought, AutoLink, CHESS, and RSL-SQL. Also reproduced EvoOntology, a self-evolving ontology layer for data agents.</li>
                 <li><strong>Schema Linking &amp; Reasoning:</strong> Explored schema linking strategies, database exploration techniques, and ontology-based representations. Performed systematic error analyses to identify challenges in schema understanding and SQL generation.</li>
                 <li><strong>SURF Research Project (Summer 2026):</strong> Enhancing Text-to-SQL with Self-Reflective Retrieval-Augmented Generation. Conducted experiments and contributed to the research methodology and manuscript writing of RASR-SQL, a multi-agent framework combining retrieval-augmented generation with self-reflective SQL correction.</li>
               </ul>
@@ -106,7 +102,7 @@
           <div class="section-heading"><span class="section-number" aria-hidden="true">03</span><h2 id="education-heading">Education &amp; Honors</h2></div>
           <div class="education-entry">
             <h3 class="education-school">Xi’an Jiaotong-Liverpool University</h3>
-            <p class="education-degree">Artificial Intelligence</p>
+            <p class="education-degree">BEng (Hons) Artificial Intelligence</p>
             <p class="education-year">Class of 2028</p>
           </div>
           <div class="honor-row">
@@ -122,11 +118,26 @@
           <div class="toolkit-grid">
             <div class="toolkit-group">
               <h3 class="toolkit-heading">Backend</h3>
-              <ul class="tool-list"><li>Java</li><li>Spring Boot</li><li>FastAPI</li><li>MyBatis</li><li>MySQL</li><li>Redis</li></ul>
+              <ul class="tool-list">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>Spring MVC</li>
+                <li>FastAPI</li>
+                <li>MyBatis / MyBatis-Plus</li>
+                <li>MySQL</li>
+                <li>Redis</li>
+                <li>RabbitMQ</li>
+              </ul>
             </div>
             <div class="toolkit-group">
               <h3 class="toolkit-heading">Agent Development</h3>
-              <ul class="tool-list"><li>LangChain</li><li>LangGraph</li><li>Deep Agents</li></ul>
+              <ul class="tool-list">
+                <li>LangChain</li>
+                <li>LangGraph</li>
+                <li>Deep Agents</li>
+                <li>RAG</li>
+                <li>Harness Engineering</li>
+              </ul>
             </div>
             <div class="toolkit-group">
               <h3 class="toolkit-heading">AI &amp; Data</h3>
@@ -134,7 +145,13 @@
             </div>
             <div class="toolkit-group">
               <h3 class="toolkit-heading">Engineering</h3>
-              <ul class="tool-list"><li>Linux</li><li>Docker</li><li>Git</li><li>Maven</li></ul>
+              <ul class="tool-list">
+                <li>Linux</li>
+                <li>Shell</li>
+                <li>Docker</li>
+                <li>Git</li>
+                <li>Maven</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -156,7 +173,7 @@
           </div>
         </section>
 
-        <footer class="site-footer"><span>© <span id="copyright-year">2026</span> Chang</span><a href="#about">Back to top <span aria-hidden="true">↑</span></a></footer>
+        <footer class="site-footer"><span>© <span id="copyright-year">2026</span> Chang</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
       </main>
     </div>
   </body>
