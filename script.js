@@ -5,11 +5,10 @@
   const storageKey = "chang-theme";
   let savedTheme = null;
 
-  // 存储被浏览器禁用时，主题切换仍可在当前页面使用。
   try {
     savedTheme = localStorage.getItem(storageKey);
   } catch {
-    // 私密模式或本地文件环境可能限制 localStorage。
+    // Use the default theme if the browser blocks local storage.
   }
   root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
 
@@ -33,7 +32,7 @@
       try {
         localStorage.setItem(storageKey, root.dataset.theme);
       } catch {
-        // 保存失败不影响当前页面切换。
+        // The new theme still applies for this visit.
       }
       updateThemeControls();
     });
@@ -57,7 +56,7 @@
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= readingLine) current = section;
       }
-      // 页面末尾最后一个区块可能无法到达顶部阅读线。
+      // The last section can be too short to reach the reading line.
       const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
       if (atBottom) current = sections[sections.length - 1];
       markSection(current.id);
@@ -73,7 +72,7 @@
       });
     }
 
-    // 保留原生锚点行为，支持键盘、直接链接以及浏览器前进/后退。
+    // Native anchors handle navigation. Scrolling and history changes update the active link.
     window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
     window.addEventListener("resize", scheduleSectionUpdate);
     window.addEventListener("hashchange", scheduleSectionUpdate);

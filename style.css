@@ -1,4 +1,4 @@
-/* 在这里修改整站配色；深色主题变量在下方单独定义。 */
+/* The dark theme overrides the default palette below. */
 :root {
   color-scheme: light;
   --color-background: #f8f7f4;
@@ -140,7 +140,7 @@ article {
   min-width: 0;
 }
 
-/* 将占位 div 换成 img 时会自动保持相同尺寸和裁切方式。 */
+/* Crop the portrait to the same frame regardless of its original dimensions. */
 .profile-avatar {
   display: block;
   width: 112px;
@@ -610,7 +610,7 @@ svg.contact-icon {
   }
 }
 
-/* 覆盖缩放或屏幕缩放产生的小数 CSS 像素，避免断点间隙。 */
+/* Switch to one column below the 900px desktop breakpoint. */
 @media (max-width: 899.98px) {
   .site-layout {
     grid-template-columns: minmax(0, 1fr);
